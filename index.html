@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#120c06">
+<meta name="robots" content="noindex">
+<title>L'Héritage Delannoy — téléphone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--or:#e2c79b;--or2:#c9963f;--fond:#120c06;--carte:#1d140b;--texte:#f0e2c4;--doux:#a8977a;--vert:#7fd17f;--rouge:#ff8f7a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background-color:#120c06}
+html,body{background:radial-gradient(circle at 50% -20%,#3a2410,var(--fond) 60%) fixed;color:var(--texte);font:500 19px/1.45 "Cormorant Garamond",Georgia,serif;min-height:100%}
+body{padding:calc(14px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom))}
+h1{font:700 34px/1.1 UnifrakturCook,"Cormorant Garamond",serif;color:#f0dbb0;text-align:center;margin:6px 0 2px}
+.sous{text-align:center;color:var(--doux);font-style:italic;margin-bottom:16px}
+h2{font:600 24px "Cormorant Garamond",serif;color:var(--or);margin:18px 0 8px}
+.carte{background:linear-gradient(#1d140b,#150e07);border:1px solid #6d4b20;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+label{display:block;color:var(--doux);font-size:17px;margin:10px 0 4px}
+input,textarea{width:100%;font:600 22px "Cormorant Garamond",serif;padding:10px 12px;border-radius:10px;border:1px solid #9a7a4a;background:#fbf5e6;color:#2b1d0e}
+input.code{font:700 28px/1 "Courier New",monospace;letter-spacing:6px;text-transform:uppercase;text-align:center}
+button{font:600 21px "Cormorant Garamond",serif;background:#3b2412;color:#f3d9a6;border:1px solid var(--or2);border-radius:12px;padding:12px 16px;cursor:pointer;width:100%;margin-top:12px}
+button:active{transform:scale(.98);background:#5a3818}
+button.petit{width:auto;padding:8px 14px;margin:0;font-size:18px}
+.role{display:flex;gap:14px;align-items:center;text-align:left}
+.role b{display:block;font-size:23px;color:#f0dbb0}.role span{color:var(--doux);font-size:17px}
+.ic{font-size:30px;width:44px;text-align:center}
+#barre{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,8,4,.95);border-top:1px solid #6d4b20;display:flex;justify-content:space-between;align-items:center;font-size:17px;z-index:5}
+#chrono{font:700 26px "Courier New",monospace;color:#ff6b4a}
+#voyant{display:inline-block;width:11px;height:11px;border-radius:50%;background:#777;margin-right:6px;vertical-align:middle}
+#voyant.ok{background:#4fd27a;box-shadow:0 0 8px #4fd27a}#voyant.ko{background:#e0452f}
+.msgErr{color:var(--rouge);margin-top:8px}.msgOk{color:var(--vert);margin-top:8px}
+.onglets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -14px;padding-left:14px}
+.onglets button{flex:0 0 auto;width:58px;height:58px;margin:0;padding:0;font-size:24px;position:relative;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;border-radius:12px}
+.onglets button small{position:absolute;right:4px;bottom:1px;font:600 12px monospace;color:#c9a46b}
+.onglets button.on{background:#efe2c4;color:#8a2318}
+.onglets button.fait::after{content:"✓";position:absolute;left:4px;top:1px;font-size:13px;color:var(--vert)}
+.papier{background:linear-gradient(90deg,#e9dcbc,#f3e8cf 12%,#efe2c4 88%,#ddcda6);color:#2b1d0e;border-radius:10px;padding:14px;margin:10px 0;overflow-x:auto}
+.papier.quad{background-color:#f6f2e6;background-image:linear-gradient(rgba(70,110,160,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(70,110,160,.18) 1px,transparent 1px);background-size:20px 20px}
+.tete{font:600 19px "Cormorant Garamond",serif;color:#7a4a1e;border-bottom:1px solid #b49c70;padding-bottom:6px;margin-bottom:10px}
+.cle svg{width:100%;height:auto;display:block}
+.msg{zoom:.5}
+.q{font:italic 600 20px "Cormorant Garamond",serif;color:#5a2a10;margin-top:10px}
+.clair{font:italic 600 21px/1.4 "Cormorant Garamond",serif;margin-top:10px;background:rgba(255,255,255,.4);padding:8px 12px;border-radius:8px}
+.usage{color:#3a5a2a;margin-top:8px}
+.tampon{display:inline-block;border:3px solid #8a2318;color:#8a2318;font:700 18px "Courier New",monospace;padding:2px 10px;transform:rotate(-6deg);margin-top:8px}
+.tampon.bleu{border-color:#2a4a8a;color:#2a4a8a}
+.rg{font:600 15px "Courier New",monospace;margin-top:10px}.rg div{display:flex;justify-content:space-between}.rg .bas span{color:#8a2318}
+.rgc{display:flex;gap:10px;align-items:center;margin-top:6px}
+.doc{background:#efe2c4;border-radius:10px;overflow:auto;max-height:75vh;margin-top:10px}
+.doc svg{width:100%;height:auto;display:block}
+.doc img{max-width:100%}
+.en{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.indiceT{color:#d8c7a3;font-size:17px;margin:6px 0 0 10px}
+.cache{display:none!important}
+.grille2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grille2 button{margin:0}
+.note{color:var(--doux);font-size:16px;font-style:italic;text-align:center;margin-top:16px}
+</style>
+</head>
+<body>
+<h1>L'Héritage Delannoy</h1>
+<div class="sous" id="sousTitre">Le téléphone de l'enquête</div>
+<main id="app"></main>
+<div id="barre"><span><span id="voyant"></span><span id="statut">Non connecté</span></span><span id="chrono"></span></div>
+<script src="peerjs.min.js"></script>
+<script>
+"use strict";
+/* Cette page ne contient ni énigme ni solution : tout ce qu'elle affiche vient du grand écran,
+   qui vérifie lui-même chaque réponse. Connexion directe (WebRTC) via PeerJS. */
+const PREFIXE = "heritage-delannoy-";
+const $ = s => document.querySelector(s), app = $("#app");
+const S = { peer: null, conn: null, code: "", nom: "", role: null, pin: "", etat: null, page: null, doc: null, roles: [], essais: 0, voulu: false };
+try { Object.assign(S, JSON.parse(sessionStorage.getItem("hd") || "{}"), { peer: null, conn: null, etat: null }); } catch (e) { }
+const garde = () => { try { sessionStorage.setItem("hd", JSON.stringify({ code: S.code, nom: S.nom, role: S.role, pin: S.pin, page: S.page })); } catch (e) { } };
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const qs = new URLSearchParams(location.search); if (qs.get("s")) { S.code = qs.get("s").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); history.replaceState(null, "", location.pathname); }
+
+function statut(t, cls) { $("#statut").textContent = t; $("#voyant").className = cls || ""; }
+
+/* ---------- écrans ---------- */
+function ecranAccueil(err) {
+  app.innerHTML = `<div class="carte">
+    <label for="iCode">Code de la salle (affiché sur le grand écran)</label><input id="iCode" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" value="${esc(S.code)}">
+    <label for="iNom">Votre prénom</label><input id="iNom" maxlength="20" autocomplete="given-name" value="${esc(S.nom)}">
+    <button id="bGo">Rejoindre l'enquête</button>${err ? `<p class="msgErr">${esc(err)}</p>` : ""}</div>
+    <p class="note">Le grand écran reste maître du jeu : votre téléphone ne fait qu'aider.<br>Sans réseau, la partie se joue entièrement sur le grand écran.</p>`;
+  $("#bGo").onclick = () => { S.code = $("#iCode").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); S.nom = $("#iNom").value.trim().slice(0, 20); if (S.code.length < 4) return ecranAccueil("Le code fait 6 caractères."); if (!S.nom) return ecranAccueil("Indiquez votre prénom."); garde(); connecte(); };
+}
+function ecranAttente(t) { app.innerHTML = `<div class="carte" style="text-align:center"><p>${esc(t)}</p></div>`; }
+function ecranRoles(err) {
+  const ic = { archiviste: "📜", enqueteur: "🔎", mj: "🎩" };
+  app.innerHTML = `<h2>Choisissez votre rôle</h2>${S.roles.map(r => `<button class="role" data-r="${esc(r.id)}"><span class="ic">${ic[r.id] || "•"}</span><span><b>${esc(r.nom)}</b><span>${esc(r.desc)}</span></span></button>`).join("")}
+    <div id="zPin" class="carte cache"><label for="iPin">Code du maître du jeu (dans le panneau « Téléphones » du grand écran)</label><input id="iPin" inputmode="numeric" maxlength="4" class="code"><button id="bPin">Valider</button></div>
+    ${err ? `<p class="msgErr">${esc(err)}</p>` : ""}`;
+  app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
+    if (b.dataset.r === "mj") { $("#zPin").classList.remove("cache"); $("#iPin").focus(); $("#bPin").onclick = () => { S.pin = $("#iPin").value.trim(); choisit("mj"); }; return; }
+    choisit(b.dataset.r);
+  });
+}
+function choisit(r) { S.role = r; garde(); envoie({ t: "role", role: r, pin: S.pin }); ecranAttente("Le grand écran vous ouvre le dossier…"); }
+
+/* ---------- connexion ---------- */
+function connecte() {
+  S.voulu = true; statut("Connexion…"); ecranAttente("Connexion au grand écran…");
+  if (S.peer) { try { S.peer.destroy(); } catch (e) { } }
+  const p = new Peer(undefined, Object.assign({ debug: 0 }, window.PEER_OPTS || {})); S.peer = p;
+  const delai = setTimeout(() => { if (!S.conn || !S.conn.open) echec("Le grand écran ne répond pas. Vérifiez le code et que le téléphone a Internet."); }, 15000);
+  p.on("open", () => {
+    const c = p.connect(PREFIXE + S.code, { reliable: true }); S.conn = c;
+    c.on("open", () => { clearTimeout(delai); S.essais = 0; statut("Connecté", "ok"); envoie({ t: "bonjour", nom: S.nom }); });
+    c.on("data", recoit);
+    c.on("close", () => perdu());
+    c.on("error", () => perdu());
+  });
+  p.on("error", e => { if (e && e.type === "peer-unavailable") { clearTimeout(delai); echec("Aucune partie ouverte avec ce code. Vérifiez le code affiché sur le grand écran."); } else if (!S.conn || !S.conn.open) { clearTimeout(delai); perdu(); } });
+}
+function echec(t) { S.voulu = false; statut("Non connecté", "ko"); ecranAccueil(t); }
+function perdu() {
+  if (!S.voulu) return; statut("Connexion perdue… nouvel essai", "ko");
+  if (++S.essais > 20) return echec("La connexion est perdue. La partie continue sur le grand écran.");
+  clearTimeout(perdu.t); perdu.t = setTimeout(connecte, Math.min(10000, 1500 * S.essais));
+}
+function envoie(m) { try { if (S.conn && S.conn.open) S.conn.send(m); } catch (e) { } }
+setInterval(() => envoie({ t: "ping" }), 15000);
+
+/* ---------- messages du grand écran ---------- */
+function recoit(m) {
+  if (!m || typeof m !== "object") return;
+  if (m.t === "plein") return echec("La salle est complète.");
+  if (m.t === "roles") { S.roles = m.roles || []; if (S.role && (S.role !== "mj" || S.pin)) return choisit(S.role); return ecranRoles(); }
+  if (m.t === "refus") { S.role = null; S.pin = ""; garde(); return ecranRoles(m.texte); }
+  if (m.t === "chrono") { $("#chrono").textContent = m.chrono || ""; return; }
+  if (m.t === "etat") { S.etat = m; $("#chrono").textContent = m.chrono || ""; return affiche(); }
+  if (m.t === "verdict") { if (m.ok) { S.forcer = true; document.activeElement && document.activeElement.blur(); } const r = $("#ret"); if (r) { r.className = m.ok ? "msgOk" : "msgErr"; r.textContent = m.texte; } if (navigator.vibrate) navigator.vibrate(m.ok ? [60, 40, 60] : 200); return; }
+  if (m.t === "doc") { S.doc = m; return afficheDoc(); }
+}
+function affiche() {
+  const e = S.etat; if (!e) return;
+  const f = document.activeElement; if (f && app.contains(f) && /INPUT|TEXTAREA/.test(f.tagName) && !S.forcer) { f.onblur = () => setTimeout(affiche, 50); return; }
+  S.forcer = false;
+  $("#sousTitre").textContent = ({ archiviste: "📜 Archiviste", enqueteur: "🔎 Enquêteur", mj: "🎩 Maître du jeu" }[e.role] || "") + (S.nom ? " · " + S.nom : "") + " · acte " + ["I", "II", "III", "IV"][(e.acte || 1) - 1];
+  if (e.role === "archiviste") return vueArchiviste();
+  if (e.role === "enqueteur") return S.doc ? afficheDoc() : vueEnqueteur();
+  if (e.role === "mj") return vueMJ();
+}
+
+/* ---------- archiviste : le carnet chiffré ---------- */
+function vueArchiviste() {
+  const pages = S.etat.pages || [];
+  if (!pages.length) { app.innerHTML = `<div class="carte"><p>Le carnet d'Augustin est encore fermé par un ruban. Il s'ouvrira au fil de l'enquête.</p></div>`; return; }
+  let p = pages.find(x => x.id === S.page) || pages.find(x => !x.dechiffre && !x.resolu) || pages[pages.length - 1]; S.page = p.id; garde();
+  const saisie = $("#iRep") ? $("#iRep").value : "";
+  app.innerHTML = `<div class="onglets">${pages.map(q => `<button data-p="${esc(q.id)}" class="${q.id === p.id ? "on" : ""} ${q.dechiffre || q.resolu ? "fait" : ""}">${q.symbole}<small>${q.n}</small></button>`).join("")}</div>
+    <div class="papier ${p.karim ? "quad" : ""}"><div class="tete">Page ${p.n} · ${esc(p.titre)}${p.karim ? " — note de Karim" : ""}</div><div class="cle">${p.cle}</div></div>
+    <div class="papier ${p.karim ? "quad" : ""}"><div class="tete">${p.symbole} Le message</div><div class="msg">${p.msg}</div>${p.reglette ? reglette() : ""}
+      <div class="q">${p.question}</div>
+      ${p.dechiffre ? `<div class="clair">« ${esc(p.clair)} »</div><div class="usage">→ ${p.usage}</div>` : `<input id="iRep" autocomplete="off" placeholder="votre traduction" value="${esc(saisie)}"><button id="bRep">Vérifier sur le grand écran</button><p id="ret"></p>`}
+      ${p.resolu ? `<div class="tampon">Résolu</div>` : p.dechiffre ? `<div class="tampon bleu">Déchiffré</div>` : ""}</div>`;
+  app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.page = b.dataset.p; garde(); vueArchiviste(); scrollTo(0, 0); });
+  if ($("#bRep")) { const v = () => { const t = $("#iRep").value.trim(); if (t) envoie({ t: "page", id: p.id, texte: t }); }; $("#bRep").onclick = v; $("#iRep").onkeydown = e => { if (e.key === "Enter") v(); }; }
+  if (p.reglette) { let n = 0; const maj = () => { $("#rgN").textContent = n; $("#rgBas").innerHTML = ALPHA.split("").map((c, i) => `<span>${ALPHA[(i - n + 26) % 26]}</span>`).join(""); }; $("#rgM").onclick = () => { n = (n + 25) % 26; maj(); }; $("#rgP").onclick = () => { n = (n + 1) % 26; maj(); }; maj(); }
+}
+function reglette() { return `<div class="rg"><div>${ALPHA.split("").map(c => `<span>${c}</span>`).join("")}</div><div class="bas" id="rgBas"></div><div class="rgc"><button class="petit" id="rgM">◀</button> décalage <b id="rgN">0</b> <button class="petit" id="rgP">▶</button></div></div>`; }
+
+/* ---------- enquêteur : le dossier ---------- */
+function vueEnqueteur() {
+  const docs = S.etat.docs || [];
+  app.innerHTML = `<h2>Le dossier</h2>${docs.length ? docs.slice().reverse().map(d => `<button class="role" data-d="${esc(d.id)}"><span class="ic">📄</span><span><b>${esc(d.nom)}</b><span>${esc(d.sous)} · acte ${["I", "II", "III", "IV"][(d.acte || 1) - 1]}</span></span></button>`).join("") : `<div class="carte"><p>Aucun document pour l'instant. Fouillez la pièce sur le grand écran !</p></div>`}`;
+  app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { ecranAttente("Le document arrive…"); envoie({ t: "doc", id: b.dataset.d }); });
+}
+function afficheDoc() {
+  const d = S.doc;
+  app.innerHTML = `<button id="bRetDoc">← Retour au dossier</button><h2>${esc(d.nom)}</h2><div class="doc">${d.html}</div><p class="note">Écartez deux doigts pour zoomer.</p>`;
+  $("#bRetDoc").onclick = () => { S.doc = null; affiche(); scrollTo(0, 0); }; scrollTo(0, 0);
+}
+
+/* ---------- maître du jeu ---------- */
+function vueMJ() {
+  const e = S.etat, msg = $("#iMsg") ? $("#iMsg").value : "";
+  app.innerHTML = `<div class="carte"><div class="en"><b>Temps ajouté : ${e.penalite || 0} min</b></div>
+      <div class="grille2" style="margin-top:10px"><button data-tps="-5">− 5 min</button><button data-tps="5">+ 5 min</button></div></div>
+    <h2>Énigmes de l'acte ${["I", "II", "III", "IV"][(e.acte || 1) - 1]}</h2>
+    ${(e.enigmes || []).map(x => `<div class="carte"><div class="en"><b>${x.ok ? "✓ " : ""}${esc(x.titre)}</b>${x.ok ? "" : `<button class="petit" data-ind="${esc(x.id)}" ${x.n >= 3 ? "disabled" : ""}>${x.n >= 3 ? "Tout donné" : "Indice " + (x.n + 1) + " →"}</button>`}</div>
+       ${(x.indices || []).map((t, i) => `<p class="indiceT" style="opacity:${i < x.n ? .55 : 1}">${i + 1}. ${esc(t)}${i < x.n ? " (déjà affiché)" : ""}</p>`).join("")}</div>`).join("")}
+    <h2>Message sur le grand écran</h2><div class="carte"><textarea id="iMsg" rows="2" maxlength="160" placeholder="Par exemple : Et si vous regardiez sous le tapis ?">${esc(msg)}</textarea><button id="bMsg">Afficher</button><button id="bBob">Ouvrir le panneau de Bobine</button></div>
+    <h2>Joueurs</h2><div class="carte">${(e.joueurs || []).map(j => `<p>📱 ${esc(j.nom)} — ${esc(({ archiviste: "archiviste", enqueteur: "enquêteur", mj: "maître du jeu" })[j.role] || "choisit son rôle…")}</p>`).join("")}</div>
+    <p class="note">Le 3ᵉ indice d'une énigme est la solution : il coûte 3 minutes, comme à l'écran.</p>`;
+  app.querySelectorAll("[data-tps]").forEach(b => b.onclick = () => envoie({ t: "mj", a: "temps", d: Number(b.dataset.tps) }));
+  app.querySelectorAll("[data-ind]").forEach(b => b.onclick = () => envoie({ t: "mj", a: "indice", id: b.dataset.ind }));
+  $("#bMsg").onclick = () => { const t = $("#iMsg").value.trim(); if (t) { envoie({ t: "mj", a: "message", texte: t }); $("#iMsg").value = ""; } };
+  $("#bBob").onclick = () => envoie({ t: "mj", a: "bobine" });
+}
+
+/* écran allumé pendant la partie, si le téléphone le permet */
+let verrou = null; async function eveil() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") verrou = await navigator.wakeLock.request("screen"); } catch (e) { } }
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { eveil(); if (S.voulu && (!S.conn || !S.conn.open)) connecte(); } });
+eveil();
+
+if (typeof Peer === "undefined") ecranAccueil("La bibliothèque de connexion n'a pas pu se charger.");
+else if (S.code && S.nom) connecte(); else ecranAccueil();
+</script>
+</body>
+</html>
