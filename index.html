@@ -56,12 +56,18 @@ button.petit{width:auto;padding:8px 14px;margin:0;font-size:18px}
 .indiceT{color:#d8c7a3;font-size:17px;margin:6px 0 0 10px}
 .cache{display:none!important}
 .grille2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grille2 button{margin:0}
+#tabs{display:flex;gap:6px;margin:0 0 6px;position:sticky;top:0;z-index:4;background:rgba(18,12,6,.96);padding:6px 0}
+#tabs button{flex:1;margin:0;padding:10px 2px;font-size:17px;border-radius:10px;white-space:nowrap}
+#tabs button.on{background:#efe2c4;color:#5a1a10;border-color:#efe2c4}
+#tabs small{font:700 13px monospace;background:#7a2318;color:#fff;border-radius:9px;padding:1px 6px}
+button.lien{background:none;border:none;color:var(--doux);text-decoration:underline;font-size:17px;margin-top:26px}
 .note{color:var(--doux);font-size:16px;font-style:italic;text-align:center;margin-top:16px}
 </style>
 </head>
 <body>
 <h1>L'Héritage Delannoy</h1>
 <div class="sous" id="sousTitre">Le téléphone de l'enquête</div>
+<nav id="tabs"></nav>
 <main id="app"></main>
 <div id="barre"><span><span id="voyant"></span><span id="statut">Non connecté</span></span><span id="chrono"></span></div>
 <script src="peerjs.min.js"></script>
@@ -73,7 +79,7 @@ const PREFIXE = "heritage-delannoy-";
 const $ = s => document.querySelector(s), app = $("#app");
 const S = { peer: null, conn: null, code: "", nom: "", role: null, pin: "", etat: null, page: null, doc: null, roles: [], essais: 0, voulu: false };
 try { Object.assign(S, JSON.parse(sessionStorage.getItem("hd") || "{}"), { peer: null, conn: null, etat: null }); } catch (e) { }
-const garde = () => { try { sessionStorage.setItem("hd", JSON.stringify({ code: S.code, nom: S.nom, role: S.role, pin: S.pin, page: S.page })); } catch (e) { } };
+const garde = () => { try { sessionStorage.setItem("hd", JSON.stringify({ code: S.code, nom: S.nom, role: S.role, pin: S.pin, page: S.page, onglet: S.onglet })); } catch (e) { } };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const qs = new URLSearchParams(location.search); if (qs.get("s")) { S.code = qs.get("s").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); history.replaceState(null, "", location.pathname); }
@@ -100,7 +106,7 @@ function ecranRoles(err) {
     choisit(b.dataset.r);
   });
 }
-function choisit(r) { S.role = r; garde(); envoie({ t: "role", role: r, pin: S.pin }); ecranAttente("Le grand écran vous ouvre le dossier…"); }
+function choisit(r) { if (r !== S.role) S.onglet = null; S.role = r; garde(); envoie({ t: "role", role: r, pin: S.pin }); ecranAttente("Le grand écran vous ouvre le dossier…"); }
 
 /* ---------- connexion ---------- */
 function connecte() {
@@ -135,16 +141,38 @@ function recoit(m) {
   if (m.t === "chrono") { $("#chrono").textContent = m.chrono || ""; return; }
   if (m.t === "etat") { S.etat = m; $("#chrono").textContent = m.chrono || ""; return affiche(); }
   if (m.t === "verdict") { if (m.ok) { S.forcer = true; document.activeElement && document.activeElement.blur(); } const r = $("#ret"); if (r) { r.className = m.ok ? "msgOk" : "msgErr"; r.textContent = m.texte; } if (navigator.vibrate) navigator.vibrate(m.ok ? [60, 40, 60] : 200); return; }
-  if (m.t === "doc") { S.doc = m; return afficheDoc(); }
+  if (m.t === "doc") { S.doc = m; S.onglet = "dossier"; affiche(); scrollTo(0, 0); return; }
+  if (m.t === "image") { const im = $("#vImg"); if (im) { im.src = m.src; $("#vH").textContent = m.hh; } S.video = Object.assign(S.video || {}, { src: m.src, hh: m.hh }); return; }
 }
+const ONGLETS = {
+  archiviste: [["carnet", "📜 Carnet"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
+  enqueteur: [["video", "🎥 Vidéo"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
+  mj: [["mj", "🎩 Partie"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
+};
 function affiche() {
   const e = S.etat; if (!e) return;
   const f = document.activeElement; if (f && app.contains(f) && /INPUT|TEXTAREA/.test(f.tagName) && !S.forcer) { f.onblur = () => setTimeout(affiche, 50); return; }
   S.forcer = false;
   $("#sousTitre").textContent = ({ archiviste: "📜 Archiviste", enqueteur: "🔎 Enquêteur", mj: "🎩 Maître du jeu" }[e.role] || "") + (S.nom ? " · " + S.nom : "") + " · acte " + ["I", "II", "III", "IV"][(e.acte || 1) - 1];
-  if (e.role === "archiviste") return vueArchiviste();
-  if (e.role === "enqueteur") return S.doc ? afficheDoc() : vueEnqueteur();
-  if (e.role === "mj") return vueMJ();
+  const ong = ONGLETS[e.role] || []; if (!ong.some(o => o[0] === S.onglet)) S.onglet = ong[0][0];
+  const compte = { dossier: (e.docs || []).length, indices: (e.indices || []).reduce((n, x) => n + x.textes.length, 0) };
+  $("#tabs").innerHTML = ong.map(([id, nom]) => `<button data-o="${id}" class="${id === S.onglet ? "on" : ""}">${nom}${compte[id] ? ` <small>${compte[id]}</small>` : ""}</button>`).join("");
+  $("#tabs").querySelectorAll("[data-o]").forEach(b => b.onclick = () => { S.onglet = b.dataset.o; S.doc = null; garde(); affiche(); scrollTo(0, 0); });
+  if (S.onglet === "carnet") vueArchiviste();
+  else if (S.onglet === "video") vueVideo();
+  else if (S.onglet === "mj") vueMJ();
+  else if (S.onglet === "dossier") { if (S.doc) afficheDoc(); else vueDossier(); }
+  else vueIndices();
+  app.insertAdjacentHTML("beforeend", `<button id="bRole" class="lien">Changer de rôle</button>`);
+  $("#bRole").onclick = () => { S.role = null; S.etat = null; S.doc = null; garde(); $("#tabs").innerHTML = ""; ecranRoles(); };
+}
+
+/* ---------- pour tous : les indices déjà dévoilés sur le grand écran ---------- */
+function vueIndices() {
+  const l = S.etat.indices || [];
+  app.innerHTML = `<h2>Indices dévoilés</h2>${l.length ? l.map(x => `<div class="carte"><b>${x.ok ? "✓ " : ""}${esc(x.titre)}</b>${x.textes.map((t, i) => `<p class="indiceT">${i + 1}. ${esc(t)}</p>`).join("")}</div>`).join("")
+    : `<div class="carte"><p>Aucun indice demandé pour l'instant dans cet acte.</p></div>`}
+    <p class="note">Pour en obtenir un nouveau, décidez-le ensemble devant le grand écran, avec Bobine.</p>`;
 }
 
 /* ---------- archiviste : le carnet chiffré ---------- */
@@ -165,8 +193,8 @@ function vueArchiviste() {
 }
 function reglette() { return `<div class="rg"><div>${ALPHA.split("").map(c => `<span>${c}</span>`).join("")}</div><div class="bas" id="rgBas"></div><div class="rgc"><button class="petit" id="rgM">◀</button> décalage <b id="rgN">0</b> <button class="petit" id="rgP">▶</button></div></div>`; }
 
-/* ---------- enquêteur : le dossier ---------- */
-function vueEnqueteur() {
+/* ---------- pour tous : le dossier ---------- */
+function vueDossier() {
   const docs = S.etat.docs || [];
   app.innerHTML = `<h2>Le dossier</h2>${docs.length ? docs.slice().reverse().map(d => `<button class="role" data-d="${esc(d.id)}"><span class="ic">📄</span><span><b>${esc(d.nom)}</b><span>${esc(d.sous)} · acte ${["I", "II", "III", "IV"][(d.acte || 1) - 1]}</span></span></button>`).join("") : `<div class="carte"><p>Aucun document pour l'instant. Fouillez la pièce sur le grand écran !</p></div>`}`;
   app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { ecranAttente("Le document arrive…"); envoie({ t: "doc", id: b.dataset.d }); });
@@ -174,7 +202,24 @@ function vueEnqueteur() {
 function afficheDoc() {
   const d = S.doc;
   app.innerHTML = `<button id="bRetDoc">← Retour au dossier</button><h2>${esc(d.nom)}</h2><div class="doc">${d.html}</div><p class="note">Écartez deux doigts pour zoomer.</p>`;
-  $("#bRetDoc").onclick = () => { S.doc = null; affiche(); scrollTo(0, 0); }; scrollTo(0, 0);
+  $("#bRetDoc").onclick = () => { S.doc = null; affiche(); scrollTo(0, 0); };
+}
+
+/* ---------- enquêteur : la vidéo de surveillance ---------- */
+function vueVideo() {
+  if (!S.etat.video) { app.innerHTML = `<h2>Les preuves</h2><div class="carte"><p>Pas encore de preuve à examiner. Quand l'équipe trouvera un enregistrement, vous pourrez l'étudier ici, image par image.</p><p>En attendant, le dossier et les indices sont dans les onglets ci-dessus.</p></div>`; return; }
+  const v = S.video = S.video || { s: 0, zoom: false };
+  app.innerHTML = `<h2>Caméra 03 · caves</h2><div class="doc" style="background:#000"><img id="vImg" alt="Image de la caméra" ${v.src ? `src="${v.src}"` : ""} style="width:100%;display:block"></div>
+    <div class="en" style="margin-top:8px"><b id="vH" style="font:700 20px 'Courier New',monospace;color:#9fffb0">${esc(v.hh || "15:00:00")}</b><button class="petit" id="vZ">${v.zoom ? "🔍 Zoom ×4 : oui" : "🔍 Zoom ×4"}</button></div>
+    <input id="vT" type="range" min="0" max="720" step="1" value="${v.s}" style="width:100%;margin-top:12px;accent-color:#9fffb0">
+    <div class="grille2" style="margin-top:8px"><button id="vM">◀ 1 s</button><button id="vP">1 s ▶</button></div>
+    <p class="note">Faites glisser le curseur pour remonter le temps, puis zoomez au bon moment.</p>`;
+  let att = 0; const dem = () => { clearTimeout(att); att = setTimeout(() => envoie({ t: "video", s: v.s, zoom: v.zoom }), 120); };
+  $("#vT").oninput = e => { v.s = +e.target.value; dem(); };
+  $("#vM").onclick = () => { v.s = Math.max(0, v.s - 1); $("#vT").value = v.s; dem(); };
+  $("#vP").onclick = () => { v.s = Math.min(720, v.s + 1); $("#vT").value = v.s; dem(); };
+  $("#vZ").onclick = () => { v.zoom = !v.zoom; $("#vZ").textContent = v.zoom ? "🔍 Zoom ×4 : oui" : "🔍 Zoom ×4"; dem(); };
+  if (!v.src) dem();
 }
 
 /* ---------- maître du jeu ---------- */
