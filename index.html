@@ -5,35 +5,43 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#120c06">
 <meta name="robots" content="noindex">
-<title>L'Héritage Delannoy — téléphone</title>
+<title>L'Héritage Delannoy — téléphone et tablette</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--or:#e2c79b;--or2:#c9963f;--fond:#120c06;--carte:#1d140b;--texte:#f0e2c4;--doux:#a8977a;--vert:#7fd17f;--rouge:#ff8f7a}
+:root{--or:#e2c79b;--or2:#c9963f;--fond:#120c06;--texte:#f0e2c4;--doux:#a8977a;--vert:#7fd17f;--rouge:#ff8f7a}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background-color:#120c06}
 html,body{background:radial-gradient(circle at 50% -20%,#3a2410,var(--fond) 60%) fixed;color:var(--texte);font:500 19px/1.45 "Cormorant Garamond",Georgia,serif;min-height:100%}
-body{padding:calc(14px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom))}
-h1{font:700 34px/1.1 UnifrakturCook,"Cormorant Garamond",serif;color:#f0dbb0;text-align:center;margin:6px 0 2px}
-.sous{text-align:center;color:var(--doux);font-style:italic;margin-bottom:16px}
-h2{font:600 24px "Cormorant Garamond",serif;color:var(--or);margin:18px 0 8px}
+body{padding:calc(12px + env(safe-area-inset-top)) 14px calc(90px + env(safe-area-inset-bottom));max-width:1240px;margin:0 auto}
+h1{font:700 32px/1.1 UnifrakturCook,"Cormorant Garamond",serif;color:#f0dbb0;text-align:center;margin:4px 0 2px}
+.sous{text-align:center;color:var(--doux);font-style:italic;margin-bottom:12px}
+h2{font:600 24px "Cormorant Garamond",serif;color:var(--or);margin:16px 0 8px}
 .carte{background:linear-gradient(#1d140b,#150e07);border:1px solid #6d4b20;border-radius:14px;padding:16px;margin:10px 0;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 label{display:block;color:var(--doux);font-size:17px;margin:10px 0 4px}
-input,textarea{width:100%;font:600 22px "Cormorant Garamond",serif;padding:10px 12px;border-radius:10px;border:1px solid #9a7a4a;background:#fbf5e6;color:#2b1d0e}
+input,textarea{width:100%;font:600 21px "Cormorant Garamond",serif;padding:10px 12px;border-radius:10px;border:1px solid #9a7a4a;background:#fbf5e6;color:#2b1d0e}
 input.code{font:700 28px/1 "Courier New",monospace;letter-spacing:6px;text-transform:uppercase;text-align:center}
-button{font:600 21px "Cormorant Garamond",serif;background:#3b2412;color:#f3d9a6;border:1px solid var(--or2);border-radius:12px;padding:12px 16px;cursor:pointer;width:100%;margin-top:12px}
+button{font:600 20px "Cormorant Garamond",serif;background:#3b2412;color:#f3d9a6;border:1px solid var(--or2);border-radius:12px;padding:11px 14px;cursor:pointer;width:100%;margin-top:10px}
 button:active{transform:scale(.98);background:#5a3818}
-button.petit{width:auto;padding:8px 14px;margin:0;font-size:18px}
+button:disabled{opacity:.45}
+button.petit{width:auto;padding:7px 12px;margin:0;font-size:17px}
+button.ecran{background:#20384a;border-color:#6fb4e0;color:#dff2ff}
+button.lien{background:none;border:none;color:var(--doux);text-decoration:underline;font-size:17px;margin-top:6px}
 .role{display:flex;gap:14px;align-items:center;text-align:left}
-.role b{display:block;font-size:23px;color:#f0dbb0}.role span{color:var(--doux);font-size:17px}
-.ic{font-size:30px;width:44px;text-align:center}
+.role b{display:block;font-size:22px;color:#f0dbb0}.role span{color:var(--doux);font-size:17px}
+.ic{font-size:28px;width:42px;text-align:center}
+#tabs{display:flex;gap:6px;position:sticky;top:0;z-index:4;background:rgba(18,12,6,.96);padding:6px 0;margin-bottom:4px}
+#tabs:empty{display:none}
+#tabs button{flex:1;margin:0;padding:9px 2px;font-size:16px;border-radius:10px;white-space:nowrap}
+#tabs button.on{background:#efe2c4;color:#5a1a10;border-color:#efe2c4}
+#tabs small{font:700 12px monospace;background:#7a2318;color:#fff;border-radius:9px;padding:1px 5px}
 #barre{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:rgba(12,8,4,.95);border-top:1px solid #6d4b20;display:flex;justify-content:space-between;align-items:center;font-size:17px;z-index:5}
-#chrono{font:700 26px "Courier New",monospace;color:#ff6b4a}
+#chrono{font:700 24px "Courier New",monospace;color:#ff6b4a}
 #voyant{display:inline-block;width:11px;height:11px;border-radius:50%;background:#777;margin-right:6px;vertical-align:middle}
 #voyant.ok{background:#4fd27a;box-shadow:0 0 8px #4fd27a}#voyant.ko{background:#e0452f}
 .msgErr{color:var(--rouge);margin-top:8px}.msgOk{color:var(--vert);margin-top:8px}
-.onglets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:0 -14px;padding-left:14px}
-.onglets button{flex:0 0 auto;width:58px;height:58px;margin:0;padding:0;font-size:24px;position:relative;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;border-radius:12px}
+.onglets{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.onglets button{flex:0 0 auto;width:56px;height:56px;margin:0;padding:0;font-size:23px;position:relative;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;border-radius:12px}
 .onglets button small{position:absolute;right:4px;bottom:1px;font:600 12px monospace;color:#c9a46b}
 .onglets button.on{background:#efe2c4;color:#8a2318}
 .onglets button.fait::after{content:"✓";position:absolute;left:4px;top:1px;font-size:13px;color:var(--vert)}
@@ -50,18 +58,30 @@ button.petit{width:auto;padding:8px 14px;margin:0;font-size:18px}
 .rg{font:600 15px "Courier New",monospace;margin-top:10px}.rg div{display:flex;justify-content:space-between}.rg .bas span{color:#8a2318}
 .rgc{display:flex;gap:10px;align-items:center;margin-top:6px}
 .doc{background:#efe2c4;border-radius:10px;overflow:auto;max-height:75vh;margin-top:10px}
-.doc svg{width:100%;height:auto;display:block}
-.doc img{max-width:100%}
+.doc svg{width:100%;height:auto;display:block}.doc img{max-width:100%}
 .en{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .indiceT{color:#d8c7a3;font-size:17px;margin:6px 0 0 10px}
 .cache{display:none!important}
 .grille2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grille2 button{margin:0}
-#tabs{display:flex;gap:6px;margin:0 0 6px;position:sticky;top:0;z-index:4;background:rgba(18,12,6,.96);padding:6px 0}
-#tabs button{flex:1;margin:0;padding:10px 2px;font-size:17px;border-radius:10px;white-space:nowrap}
-#tabs button.on{background:#efe2c4;color:#5a1a10;border-color:#efe2c4}
-#tabs small{font:700 13px monospace;background:#7a2318;color:#fff;border-radius:9px;padding:1px 6px}
-button.lien{background:none;border:none;color:var(--doux);text-decoration:underline;font-size:17px;margin-top:26px}
-.note{color:var(--doux);font-size:16px;font-style:italic;text-align:center;margin-top:16px}
+.note{color:var(--doux);font-size:16px;font-style:italic;text-align:center;margin-top:14px}
+.postit{background:#f6edc9;color:#2b1d0e;border-radius:4px;padding:12px 14px;margin:10px 0;box-shadow:0 6px 16px rgba(0,0,0,.5);font:600 19px/1.35 "Cormorant Garamond",serif}
+.postit.epingle{background:#ffe9a6;outline:3px solid #8a2318}
+.postit small{display:block;font:italic 500 15px "Cormorant Garamond",serif;color:#7a5a2e;margin-top:4px}
+.postit .act{display:flex;gap:8px;margin-top:8px}.postit .act button{background:#efe2c4;color:#5a2a10;border-color:#b49c70}
+.cartebox{background:#a9c3c9;border-radius:12px;overflow:auto;margin-top:8px}
+.cartebox svg{display:block;width:100%;height:auto}
+.cartebox.grand svg{width:220%}
+.pin{display:flex;gap:8px;align-items:center;margin:6px 0}.pin b{width:28px;height:28px;border-radius:50%;background:#8a2318;color:#fff;display:flex;align-items:center;justify-content:center;font:700 15px monospace;flex:0 0 auto}
+.pin input{font-size:18px;padding:6px 10px}
+.tabvue{background:#0b0f14;border-radius:10px;overflow:hidden;position:relative;margin-top:8px}
+.fin{text-align:center}
+@media (max-width:520px){#tabs{gap:4px}#tabs button{font-size:14px;padding:9px 0}#tabs small{font-size:11px;padding:0 4px}}
+@media (min-width:820px){
+  body{padding-left:24px;padding-right:24px;font-size:20px}
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .msg{zoom:.62}
+  #tabs button{font-size:19px}
+}
 </style>
 </head>
 <body>
@@ -74,46 +94,68 @@ button.lien{background:none;border:none;color:var(--doux);text-decoration:underl
 <script>
 "use strict";
 /* Cette page ne contient ni énigme ni solution : tout ce qu'elle affiche vient du grand écran,
-   qui vérifie lui-même chaque réponse. Connexion directe (WebRTC) via PeerJS. */
+   qui vérifie lui-même chaque réponse. Connexion directe (WebRTC) via PeerJS.
+   Principe : on prépare ici, on partage sur le grand écran (« Montrer à l'écran »). */
 const PREFIXE = "heritage-delannoy-";
 const $ = s => document.querySelector(s), app = $("#app");
-const S = { peer: null, conn: null, code: "", nom: "", role: null, pin: "", etat: null, page: null, doc: null, roles: [], essais: 0, voulu: false };
-try { Object.assign(S, JSON.parse(sessionStorage.getItem("hd") || "{}"), { peer: null, conn: null, etat: null }); } catch (e) { }
-const garde = () => { try { sessionStorage.setItem("hd", JSON.stringify({ code: S.code, nom: S.nom, role: S.role, pin: S.pin, page: S.page, onglet: S.onglet })); } catch (e) { } };
+const S = { peer: null, conn: null, code: "", nom: "", role: null, pin: "", etat: null, page: null, doc: null, roles: [], essais: 0, voulu: false, onglet: null, carte: "france", fonds: {}, tab: null, css: null };
+try { Object.assign(S, JSON.parse(sessionStorage.getItem("hd") || "{}")); } catch (e) { }
+const garde = () => { try { sessionStorage.setItem("hd", JSON.stringify({ code: S.code, nom: S.nom, role: S.role, pin: S.pin, page: S.page, onglet: S.onglet, carte: S.carte })); } catch (e) { } };
+const oublie = () => { try { sessionStorage.clear(); } catch (e) { } Object.assign(S, { code: "", role: null, pin: "", etat: null, page: null, doc: null, onglet: null, fonds: {}, tab: null, video: null, css: null }); };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+const ALPHA = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", ACTES = ["I", "II", "III", "IV"];
+const large = () => innerWidth >= 820;
 const qs = new URLSearchParams(location.search); if (qs.get("s")) { S.code = qs.get("s").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8); history.replaceState(null, "", location.pathname); }
 
 function statut(t, cls) { $("#statut").textContent = t; $("#voyant").className = cls || ""; }
+function montre(quoi, extra, bouton) {
+  envoie(Object.assign({ t: "montre", quoi }, extra || {})); if (navigator.vibrate) navigator.vibrate(40);
+  if (bouton) { const t = bouton.textContent; bouton.textContent = "✓ Affiché sur le grand écran"; setTimeout(() => { if (bouton.isConnected) bouton.textContent = t; }, 2200); }
+}
 
-/* ---------- écrans ---------- */
+/* ---------- écrans d'entrée ---------- */
 function ecranAccueil(err) {
+  $("#tabs").innerHTML = ""; $("#sousTitre").textContent = "Le téléphone de l'enquête";
   app.innerHTML = `<div class="carte">
     <label for="iCode">Code de la salle (affiché sur le grand écran)</label><input id="iCode" class="code" maxlength="8" autocomplete="off" autocapitalize="characters" value="${esc(S.code)}">
     <label for="iNom">Votre prénom</label><input id="iNom" maxlength="20" autocomplete="given-name" value="${esc(S.nom)}">
     <button id="bGo">Rejoindre l'enquête</button>${err ? `<p class="msgErr">${esc(err)}</p>` : ""}</div>
-    <p class="note">Le grand écran reste maître du jeu : votre téléphone ne fait qu'aider.<br>Sans réseau, la partie se joue entièrement sur le grand écran.</p>`;
+    <p class="note">On prépare sur son téléphone ou sa tablette, on partage sur le grand écran.<br>Sans réseau, la partie se joue entièrement sur le grand écran.</p>`;
   $("#bGo").onclick = () => { S.code = $("#iCode").value.toUpperCase().replace(/[^A-Z0-9]/g, ""); S.nom = $("#iNom").value.trim().slice(0, 20); if (S.code.length < 4) return ecranAccueil("Le code fait 6 caractères."); if (!S.nom) return ecranAccueil("Indiquez votre prénom."); garde(); connecte(); };
 }
 function ecranAttente(t) { app.innerHTML = `<div class="carte" style="text-align:center"><p>${esc(t)}</p></div>`; }
+function ecranFin(titre, texte) {
+  S.voulu = false; oublie(); try { S.peer && S.peer.destroy(); } catch (e) { } S.conn = null; S.peer = null;
+  $("#tabs").innerHTML = ""; $("#chrono").textContent = ""; statut("Déconnecté"); $("#sousTitre").textContent = "Le téléphone de l'enquête";
+  app.innerHTML = `<div class="carte fin"><h2>${esc(titre)}</h2><p>${esc(texte)}</p><button id="bRe">Rejoindre une partie</button></div>`;
+  $("#bRe").onclick = () => ecranAccueil();
+}
+const IC = { archiviste: "📜", enqueteur: "🔎", cartographe: "🧭", technicien: "🛠", greffier: "📌", mj: "🎩" };
+const NOMS = { archiviste: "Archiviste", enqueteur: "Enquêteur", cartographe: "Cartographe", technicien: "Technicien", greffier: "Greffier", mj: "Maître du jeu" };
 function ecranRoles(err) {
-  const ic = { archiviste: "📜", enqueteur: "🔎", mj: "🎩" };
-  app.innerHTML = `<h2>Choisissez votre rôle</h2>${S.roles.map(r => `<button class="role" data-r="${esc(r.id)}"><span class="ic">${ic[r.id] || "•"}</span><span><b>${esc(r.nom)}</b><span>${esc(r.desc)}</span></span></button>`).join("")}
+  $("#tabs").innerHTML = "";
+  app.innerHTML = `<h2>Choisissez votre rôle</h2><p class="note" style="margin-top:0">Tout le monde a le dossier, les indices et le tableau d'enquête. Plusieurs joueurs peuvent prendre le même rôle.</p>
+    ${S.roles.map(r => `<button class="role" data-r="${esc(r.id)}"><span class="ic">${IC[r.id] || "•"}</span><span><b>${esc(r.nom)}</b><span>${esc(r.desc)}</span></span></button>`).join("")}
     <div id="zPin" class="carte cache"><label for="iPin">Code du maître du jeu (dans le panneau « Téléphones » du grand écran)</label><input id="iPin" inputmode="numeric" maxlength="4" class="code"><button id="bPin">Valider</button></div>
-    ${err ? `<p class="msgErr">${esc(err)}</p>` : ""}`;
+    ${err ? `<p class="msgErr">${esc(err)}</p>` : ""}<button id="bQuit0" class="lien">Quitter la partie</button>`;
   app.querySelectorAll("[data-r]").forEach(b => b.onclick = () => {
     if (b.dataset.r === "mj") { $("#zPin").classList.remove("cache"); $("#iPin").focus(); $("#bPin").onclick = () => { S.pin = $("#iPin").value.trim(); choisit("mj"); }; return; }
     choisit(b.dataset.r);
   });
+  $("#bQuit0").onclick = quitte;
 }
 function choisit(r) { if (r !== S.role) S.onglet = null; S.role = r; garde(); envoie({ t: "role", role: r, pin: S.pin }); ecranAttente("Le grand écran vous ouvre le dossier…"); }
+function quitte() {
+  if (!confirm("Quitter la partie ? Vos informations seront effacées de cet appareil. Vous pourrez revenir avec le code de la salle.")) return;
+  envoie({ t: "quitte" }); setTimeout(() => ecranFin("Vous avez quitté la partie", "Vos informations ont été effacées de cet appareil. La partie continue sur le grand écran."), 300);
+}
 
 /* ---------- connexion ---------- */
 function connecte() {
   S.voulu = true; statut("Connexion…"); ecranAttente("Connexion au grand écran…");
   if (S.peer) { try { S.peer.destroy(); } catch (e) { } }
   const p = new Peer(undefined, Object.assign({ debug: 0 }, window.PEER_OPTS || {})); S.peer = p;
-  const delai = setTimeout(() => { if (!S.conn || !S.conn.open) echec("Le grand écran ne répond pas. Vérifiez le code et que le téléphone a Internet."); }, 15000);
+  const delai = setTimeout(() => { if (S.peer === p && (!S.conn || !S.conn.open)) echec("Le grand écran ne répond pas. Vérifiez le code et que l'appareil a Internet."); }, 15000);
   p.on("open", () => {
     const c = p.connect(PREFIXE + S.code, { reliable: true }); S.conn = c;
     c.on("open", () => { clearTimeout(delai); S.essais = 0; statut("Connecté", "ok"); envoie({ t: "bonjour", nom: S.nom }); });
@@ -121,7 +163,7 @@ function connecte() {
     c.on("close", () => perdu());
     c.on("error", () => perdu());
   });
-  p.on("error", e => { if (e && e.type === "peer-unavailable") { clearTimeout(delai); echec("Aucune partie ouverte avec ce code. Vérifiez le code affiché sur le grand écran."); } else if (!S.conn || !S.conn.open) { clearTimeout(delai); perdu(); } });
+  p.on("error", e => { if (S.peer !== p) return; if (e && e.type === "peer-unavailable") { clearTimeout(delai); echec("Aucune partie ouverte avec ce code. Vérifiez le code affiché sur le grand écran."); } else if (!S.conn || !S.conn.open) { clearTimeout(delai); perdu(); } });
 }
 function echec(t) { S.voulu = false; statut("Non connecté", "ko"); ecranAccueil(t); }
 function perdu() {
@@ -135,39 +177,55 @@ setInterval(() => envoie({ t: "ping" }), 15000);
 /* ---------- messages du grand écran ---------- */
 function recoit(m) {
   if (!m || typeof m !== "object") return;
-  if (m.t === "plein") return echec("La salle est complète.");
-  if (m.t === "roles") { S.roles = m.roles || []; if (S.role && (S.role !== "mj" || S.pin)) return choisit(S.role); return ecranRoles(); }
-  if (m.t === "refus") { S.role = null; S.pin = ""; garde(); return ecranRoles(m.texte); }
-  if (m.t === "chrono") { $("#chrono").textContent = m.chrono || ""; return; }
-  if (m.t === "etat") { S.etat = m; $("#chrono").textContent = m.chrono || ""; return affiche(); }
-  if (m.t === "verdict") { if (m.ok) { S.forcer = true; document.activeElement && document.activeElement.blur(); } const r = $("#ret"); if (r) { r.className = m.ok ? "msgOk" : "msgErr"; r.textContent = m.texte; } if (navigator.vibrate) navigator.vibrate(m.ok ? [60, 40, 60] : 200); return; }
-  if (m.t === "doc") { S.doc = m; S.onglet = "dossier"; affiche(); scrollTo(0, 0); return; }
-  if (m.t === "image") { const im = $("#vImg"); if (im) { im.src = m.src; $("#vH").textContent = m.hh; } S.video = Object.assign(S.video || {}, { src: m.src, hh: m.hh }); return; }
-}
-const ONGLETS = {
-  archiviste: [["carnet", "📜 Carnet"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
-  enqueteur: [["video", "🎥 Vidéo"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
-  mj: [["mj", "🎩 Partie"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]],
-};
-function affiche() {
-  const e = S.etat; if (!e) return;
-  const f = document.activeElement; if (f && app.contains(f) && /INPUT|TEXTAREA/.test(f.tagName) && !S.forcer) { f.onblur = () => setTimeout(affiche, 50); return; }
-  S.forcer = false;
-  $("#sousTitre").textContent = ({ archiviste: "📜 Archiviste", enqueteur: "🔎 Enquêteur", mj: "🎩 Maître du jeu" }[e.role] || "") + (S.nom ? " · " + S.nom : "") + " · acte " + ["I", "II", "III", "IV"][(e.acte || 1) - 1];
-  const ong = ONGLETS[e.role] || []; if (!ong.some(o => o[0] === S.onglet)) S.onglet = ong[0][0];
-  const compte = { dossier: (e.docs || []).length, indices: (e.indices || []).reduce((n, x) => n + x.textes.length, 0) };
-  $("#tabs").innerHTML = ong.map(([id, nom]) => `<button data-o="${id}" class="${id === S.onglet ? "on" : ""}">${nom}${compte[id] ? ` <small>${compte[id]}</small>` : ""}</button>`).join("");
-  $("#tabs").querySelectorAll("[data-o]").forEach(b => b.onclick = () => { S.onglet = b.dataset.o; S.doc = null; garde(); affiche(); scrollTo(0, 0); });
-  if (S.onglet === "carnet") vueArchiviste();
-  else if (S.onglet === "video") vueVideo();
-  else if (S.onglet === "mj") vueMJ();
-  else if (S.onglet === "dossier") { if (S.doc) afficheDoc(); else vueDossier(); }
-  else vueIndices();
-  app.insertAdjacentHTML("beforeend", `<button id="bRole" class="lien">Changer de rôle</button>`);
-  $("#bRole").onclick = () => { S.role = null; S.etat = null; S.doc = null; garde(); $("#tabs").innerHTML = ""; ecranRoles(); };
+  switch (m.t) {
+    case "plein": return echec("La salle est complète.");
+    case "fin": return ecranFin("Partie terminée", "Merci d'avoir joué ! Les données de la partie ont été effacées de cet appareil.");
+    case "retire": return ecranFin("Vous avez été retiré de la partie", "Vos informations ont été effacées de cet appareil.");
+    case "roles": S.roles = m.roles || []; if (S.role && (S.role !== "mj" || S.pin)) return choisit(S.role); return ecranRoles();
+    case "refus": S.role = null; S.pin = ""; garde(); return ecranRoles(m.texte);
+    case "chrono": $("#chrono").textContent = m.chrono || ""; return;
+    case "etat": S.etat = m; $("#chrono").textContent = m.chrono || ""; return affiche();
+    case "verdict": { if (m.ok) { S.forcer = true; document.activeElement && document.activeElement.blur(); } const r = $("#ret"); if (r) { r.className = m.ok ? "msgOk" : "msgErr"; r.textContent = m.texte; } if (navigator.vibrate) navigator.vibrate(m.ok ? [60, 40, 60] : 200); return; }
+    case "doc": S.doc = m; S.onglet = "dossier"; affiche(true); if (!large()) scrollTo(0, 0); return;
+    case "image": { S.video = Object.assign(S.video || { s: 0, zoom: false }, { src: m.src, hh: m.hh }); const im = $("#vImg"); if (im) { im.src = m.src; $("#vH").textContent = m.hh; } return; }
+    case "tabvue": if (m.css) S.css = m.css; S.tab = m; if (S.onglet === "tablette") affiche(true); return;
+    case "carteFond": S.fonds[m.carte] = m; if (S.onglet === "cartes") affiche(true); return;
+  }
 }
 
-/* ---------- pour tous : les indices déjà dévoilés sur le grand écran ---------- */
+/* ---------- l'interface en onglets ---------- */
+const COMMUNS = [["dossier", "📁 Dossier"], ["indices", "💡 Indices"], ["tableau", "📌 Tableau"]];
+const OUTIL = { archiviste: ["carnet", "📜 Carnet"], enqueteur: ["video", "🎥 Vidéo"], cartographe: ["cartes", "🧭 Cartes"], technicien: ["tablette", "🛠 Tablette"], mj: ["mj", "🎩 Partie"] };
+const ongletsDe = r => r === "greffier" ? [["tableau", "📌 Tableau"], ["dossier", "📁 Dossier"], ["indices", "💡 Indices"]] : [OUTIL[r], ...COMMUNS].filter(Boolean);
+function affiche(force) {
+  const e = S.etat; if (!e) return;
+  const f = document.activeElement; if (!force && f && app.contains(f) && /INPUT|TEXTAREA/.test(f.tagName) && f.type !== "range" && !S.forcer) { f.onblur = () => setTimeout(affiche, 60); return; }
+  S.forcer = false;
+  $("#sousTitre").textContent = `${IC[e.role] || ""} ${NOMS[e.role] || ""}${S.nom ? " · " + S.nom : ""} · acte ${ACTES[(e.acte || 1) - 1]}`;
+  const ong = ongletsDe(e.role); if (!ong.some(o => o[0] === S.onglet)) S.onglet = ong[0][0];
+  const compte = { dossier: (e.docs || []).length, indices: (e.indices || []).reduce((n, x) => n + x.textes.length, 0), tableau: (e.notes || []).length };
+  $("#tabs").innerHTML = ong.map(([id, nom]) => `<button data-o="${id}" class="${id === S.onglet ? "on" : ""}">${nom}${compte[id] ? ` <small>${compte[id]}</small>` : ""}</button>`).join("");
+  $("#tabs").querySelectorAll("[data-o]").forEach(b => b.onclick = () => { S.onglet = b.dataset.o; if (!large()) S.doc = null; garde(); affiche(true); scrollTo(0, 0); });
+  ({ carnet: vueCarnet, video: vueVideo, cartes: vueCartes, tablette: vueTablette, mj: vueMJ, dossier: vueDossier, indices: vueIndices, tableau: vueTableau })[S.onglet]();
+  app.insertAdjacentHTML("beforeend", `<div style="display:flex;gap:18px;justify-content:center;margin-top:22px"><button id="bRole" class="lien" style="width:auto">Changer de rôle</button><button id="bQuit" class="lien" style="width:auto">Quitter la partie</button></div>`);
+  $("#bRole").onclick = () => { S.role = null; S.etat = null; S.doc = null; S.onglet = null; garde(); ecranRoles(); };
+  $("#bQuit").onclick = quitte;
+}
+
+/* ---------- pour tous : le dossier ---------- */
+function vueDossier() {
+  const docs = (S.etat.docs || []).slice().reverse();
+  const liste = docs.length ? docs.map(d => `<button class="role" data-d="${esc(d.id)}" ${S.doc && S.doc.id === d.id ? 'style="border-color:#efe2c4"' : ""}><span class="ic">📄</span><span><b>${esc(d.nom)}</b><span>${esc(d.sous)} · acte ${ACTES[(d.acte || 1) - 1]}</span></span></button>`).join("")
+    : `<div class="carte"><p>Aucun document pour l'instant. Fouillez la pièce sur le grand écran !</p></div>`;
+  const doc = S.doc ? `<h2>${esc(S.doc.nom)}</h2><div class="doc">${S.doc.html}</div><button class="ecran" id="bMDoc">📺 Montrer à l'écran</button><p class="note">Écartez deux doigts pour zoomer.</p>` : "";
+  if (large()) app.innerHTML = `<div class="duo"><div><h2>Le dossier</h2>${liste}</div><div>${doc || `<div class="carte" style="margin-top:58px"><p>Choisissez un document à gauche.</p></div>`}</div></div>`;
+  else app.innerHTML = S.doc ? `<button id="bRetDoc">← Retour au dossier</button>${doc}` : `<h2>Le dossier</h2>${liste}`;
+  app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { if (!large()) ecranAttente("Le document arrive…"); envoie({ t: "doc", id: b.dataset.d }); });
+  if ($("#bRetDoc")) $("#bRetDoc").onclick = () => { S.doc = null; affiche(true); scrollTo(0, 0); };
+  if ($("#bMDoc")) $("#bMDoc").onclick = e => montre("doc", { id: S.doc.id }, e.currentTarget);
+}
+
+/* ---------- pour tous : les indices déjà dévoilés ---------- */
 function vueIndices() {
   const l = S.etat.indices || [];
   app.innerHTML = `<h2>Indices dévoilés</h2>${l.length ? l.map(x => `<div class="carte"><b>${x.ok ? "✓ " : ""}${esc(x.titre)}</b>${x.textes.map((t, i) => `<p class="indiceT">${i + 1}. ${esc(t)}</p>`).join("")}</div>`).join("")
@@ -175,73 +233,129 @@ function vueIndices() {
     <p class="note">Pour en obtenir un nouveau, décidez-le ensemble devant le grand écran, avec Bobine.</p>`;
 }
 
+/* ---------- pour tous : le tableau d'enquête ---------- */
+function vueTableau() {
+  const n = S.etat.notes || [], greffier = S.etat.role === "greffier" || S.etat.role === "mj", brouillon = $("#iNote") ? $("#iNote").value : "";
+  app.innerHTML = `<h2>Le tableau d'enquête</h2><div class="carte"><textarea id="iNote" rows="2" maxlength="240" placeholder="Une piste, un nom, un chiffre… (ex. : qui portait le badge V-12 ?)">${esc(brouillon)}</textarea><button id="bNote">📌 Ajouter au tableau</button></div>
+    <button class="ecran" id="bMTab">📺 Montrer le tableau à l'écran</button>
+    ${n.length ? n.map(x => `<div class="postit ${x.epingle ? "epingle" : ""}">${esc(x.texte)}<small>${esc(x.auteur)} · acte ${ACTES[(x.acte || 1) - 1]}${x.epingle ? " · épinglée" : ""}</small>
+      ${greffier || x.moi ? `<div class="act">${greffier ? `<button class="petit" data-ep="${esc(x.id)}">${x.epingle ? "Désépingler" : "📍 Épingler"}</button>` : ""}<button class="petit" data-del="${esc(x.id)}">Retirer</button></div>` : ""}</div>`).join("")
+    : `<div class="carte"><p>Le tableau est vide. Chacun peut y noter ce qu'il remarque : tout le monde le voit, et on peut le projeter.</p></div>`}
+    ${greffier ? `<p class="note">Greffier : épinglez l'essentiel (en tête et encadré) et retirez les fausses pistes.</p>` : ""}`;
+  $("#bNote").onclick = () => { const t = $("#iNote").value.trim(); if (t) { envoie({ t: "note", texte: t }); $("#iNote").value = ""; S.forcer = true; $("#iNote").blur(); } };
+  $("#bMTab").onclick = e => montre("tableau", null, e.currentTarget);
+  app.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => envoie({ t: "noteEpingle", id: b.dataset.ep }));
+  app.querySelectorAll("[data-del]").forEach(b => b.onclick = () => envoie({ t: "noteSuppr", id: b.dataset.del }));
+}
+
 /* ---------- archiviste : le carnet chiffré ---------- */
-function vueArchiviste() {
+function vueCarnet() {
   const pages = S.etat.pages || [];
   if (!pages.length) { app.innerHTML = `<div class="carte"><p>Le carnet d'Augustin est encore fermé par un ruban. Il s'ouvrira au fil de l'enquête.</p></div>`; return; }
-  let p = pages.find(x => x.id === S.page) || pages.find(x => !x.dechiffre && !x.resolu) || pages[pages.length - 1]; S.page = p.id; garde();
+  const p = pages.find(x => x.id === S.page) || pages.find(x => !x.dechiffre && !x.resolu) || pages[pages.length - 1]; S.page = p.id; garde();
   const saisie = $("#iRep") ? $("#iRep").value : "";
   app.innerHTML = `<div class="onglets">${pages.map(q => `<button data-p="${esc(q.id)}" class="${q.id === p.id ? "on" : ""} ${q.dechiffre || q.resolu ? "fait" : ""}">${q.symbole}<small>${q.n}</small></button>`).join("")}</div>
-    <div class="papier ${p.karim ? "quad" : ""}"><div class="tete">Page ${p.n} · ${esc(p.titre)}${p.karim ? " — note de Karim" : ""}</div><div class="cle">${p.cle}</div></div>
+    <div class="duo"><div class="papier ${p.karim ? "quad" : ""}"><div class="tete">Page ${p.n} · ${esc(p.titre)}${p.karim ? " — note de Karim" : ""}</div><div class="cle">${p.cle}</div></div>
     <div class="papier ${p.karim ? "quad" : ""}"><div class="tete">${p.symbole} Le message</div><div class="msg">${p.msg}</div>${p.reglette ? reglette() : ""}
       <div class="q">${p.question}</div>
       ${p.dechiffre ? `<div class="clair">« ${esc(p.clair)} »</div><div class="usage">→ ${p.usage}</div>` : `<input id="iRep" autocomplete="off" placeholder="votre traduction" value="${esc(saisie)}"><button id="bRep">Vérifier sur le grand écran</button><p id="ret"></p>`}
-      ${p.resolu ? `<div class="tampon">Résolu</div>` : p.dechiffre ? `<div class="tampon bleu">Déchiffré</div>` : ""}</div>`;
-  app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.page = b.dataset.p; garde(); vueArchiviste(); scrollTo(0, 0); });
+      ${p.resolu ? `<div class="tampon">Résolu</div>` : p.dechiffre ? `<div class="tampon bleu">Déchiffré</div>` : ""}</div></div>
+    <button class="ecran" id="bMPage">📺 Montrer cette page à l'écran</button>`;
+  app.querySelectorAll("[data-p]").forEach(b => b.onclick = () => { S.page = b.dataset.p; garde(); affiche(true); scrollTo(0, 0); });
   if ($("#bRep")) { const v = () => { const t = $("#iRep").value.trim(); if (t) envoie({ t: "page", id: p.id, texte: t }); }; $("#bRep").onclick = v; $("#iRep").onkeydown = e => { if (e.key === "Enter") v(); }; }
+  $("#bMPage").onclick = e => montre("page", { id: p.id }, e.currentTarget);
   if (p.reglette) { let n = 0; const maj = () => { $("#rgN").textContent = n; $("#rgBas").innerHTML = ALPHA.split("").map((c, i) => `<span>${ALPHA[(i - n + 26) % 26]}</span>`).join(""); }; $("#rgM").onclick = () => { n = (n + 25) % 26; maj(); }; $("#rgP").onclick = () => { n = (n + 1) % 26; maj(); }; maj(); }
 }
 function reglette() { return `<div class="rg"><div>${ALPHA.split("").map(c => `<span>${c}</span>`).join("")}</div><div class="bas" id="rgBas"></div><div class="rgc"><button class="petit" id="rgM">◀</button> décalage <b id="rgN">0</b> <button class="petit" id="rgP">▶</button></div></div>`; }
 
-/* ---------- pour tous : le dossier ---------- */
-function vueDossier() {
-  const docs = S.etat.docs || [];
-  app.innerHTML = `<h2>Le dossier</h2>${docs.length ? docs.slice().reverse().map(d => `<button class="role" data-d="${esc(d.id)}"><span class="ic">📄</span><span><b>${esc(d.nom)}</b><span>${esc(d.sous)} · acte ${["I", "II", "III", "IV"][(d.acte || 1) - 1]}</span></span></button>`).join("") : `<div class="carte"><p>Aucun document pour l'instant. Fouillez la pièce sur le grand écran !</p></div>`}`;
-  app.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { ecranAttente("Le document arrive…"); envoie({ t: "doc", id: b.dataset.d }); });
-}
-function afficheDoc() {
-  const d = S.doc;
-  app.innerHTML = `<button id="bRetDoc">← Retour au dossier</button><h2>${esc(d.nom)}</h2><div class="doc">${d.html}</div><p class="note">Écartez deux doigts pour zoomer.</p>`;
-  $("#bRetDoc").onclick = () => { S.doc = null; affiche(); scrollTo(0, 0); };
-}
-
 /* ---------- enquêteur : la vidéo de surveillance ---------- */
 function vueVideo() {
-  if (!S.etat.video) { app.innerHTML = `<h2>Les preuves</h2><div class="carte"><p>Pas encore de preuve à examiner. Quand l'équipe trouvera un enregistrement, vous pourrez l'étudier ici, image par image.</p><p>En attendant, le dossier et les indices sont dans les onglets ci-dessus.</p></div>`; return; }
+  if (!S.etat.video) { app.innerHTML = `<h2>Les preuves</h2><div class="carte"><p>Pas encore de preuve à examiner. Quand l'équipe trouvera un enregistrement, vous pourrez l'étudier ici, image par image, puis le montrer à tous sur le grand écran.</p></div>`; return; }
   const v = S.video = S.video || { s: 0, zoom: false };
-  app.innerHTML = `<h2>Caméra 03 · caves</h2><div class="doc" style="background:#000"><img id="vImg" alt="Image de la caméra" ${v.src ? `src="${v.src}"` : ""} style="width:100%;display:block"></div>
-    <div class="en" style="margin-top:8px"><b id="vH" style="font:700 20px 'Courier New',monospace;color:#9fffb0">${esc(v.hh || "15:00:00")}</b><button class="petit" id="vZ">${v.zoom ? "🔍 Zoom ×4 : oui" : "🔍 Zoom ×4"}</button></div>
-    <input id="vT" type="range" min="0" max="720" step="1" value="${v.s}" style="width:100%;margin-top:12px;accent-color:#9fffb0">
+  app.innerHTML = `<h2>Caméra 03 · caves</h2><div class="duo"><div><div class="doc" style="background:#000;margin-top:0"><img id="vImg" alt="Image de la caméra" ${v.src ? `src="${v.src}"` : ""} style="width:100%;display:block"></div></div>
+    <div><div class="en" style="margin-top:8px"><b id="vH" style="font:700 20px 'Courier New',monospace;color:#9fffb0">${esc(v.hh || "15:00:00")}</b><button class="petit" id="vZ">${v.zoom ? "🔍 Zoom ×4 : oui" : "🔍 Zoom ×4"}</button></div>
+    <input id="vT" type="range" min="0" max="720" step="1" value="${v.s}" style="width:100%;margin-top:12px;accent-color:#9fffb0;padding:0">
     <div class="grille2" style="margin-top:8px"><button id="vM">◀ 1 s</button><button id="vP">1 s ▶</button></div>
-    <p class="note">Faites glisser le curseur pour remonter le temps, puis zoomez au bon moment.</p>`;
+    <button class="ecran" id="bMVid">📺 Montrer cette image à l'écran</button>
+    <p class="note">Faites glisser le curseur pour remonter le temps, zoomez au bon moment, puis montrez-le à toute l'équipe.</p></div></div>`;
   let att = 0; const dem = () => { clearTimeout(att); att = setTimeout(() => envoie({ t: "video", s: v.s, zoom: v.zoom }), 120); };
   $("#vT").oninput = e => { v.s = +e.target.value; dem(); };
   $("#vM").onclick = () => { v.s = Math.max(0, v.s - 1); $("#vT").value = v.s; dem(); };
   $("#vP").onclick = () => { v.s = Math.min(720, v.s + 1); $("#vT").value = v.s; dem(); };
   $("#vZ").onclick = () => { v.zoom = !v.zoom; $("#vZ").textContent = v.zoom ? "🔍 Zoom ×4 : oui" : "🔍 Zoom ×4"; dem(); };
+  $("#bMVid").onclick = e => montre("video", { s: v.s, zoom: v.zoom }, e.currentTarget);
   if (!v.src) dem();
+}
+
+/* ---------- cartographe : les cartes ---------- */
+const CARTES = [["france", "France"], ["europe", "Europe"], ["monde", "Monde"]];
+function vueCartes() {
+  const c = S.carte, f = S.fonds[c], pins = ((S.etat.carto || {})[c] || []).map(p => Object.assign({}, p));
+  const choix = `<div class="grille2" style="grid-template-columns:repeat(3,1fr)">${CARTES.map(([k, n]) => `<button class="petit" data-c="${k}" style="${k === c ? "background:#efe2c4;color:#5a1a10" : ""}">${n}</button>`).join("")}</div>`;
+  if (!f) { app.innerHTML = `<h2>Les cartes</h2>${choix}<div class="carte"><p>Chargement de la carte…</p></div>`; envoie({ t: "carteFond", carte: c }); liaisonCartes(); return; }
+  const w = Number(f.vb.split(" ")[2]), r = w / 70;
+  const dessinPins = pins.map((p, i) => `<g><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="#8a2318" stroke="#fff6e0" stroke-width="${r / 4}"/><text x="${p.x}" y="${p.y + r * .38}" text-anchor="middle" font-size="${r * 1.1}" font-weight="700" fill="#fff">${i + 1}</text>${p.l ? `<text x="${p.x + r * 1.4}" y="${p.y + r * .4}" font-size="${r * 1.3}" font-weight="700" fill="#2b1d0e" stroke="#fff6e0" stroke-width="${r / 3}" paint-order="stroke">${esc(p.l)}</text>` : ""}</g>`).join("");
+  const trait = pins.length > 1 ? `<polyline points="${pins.map(p => p.x + "," + p.y).join(" ")}" fill="none" stroke="#8a2318" stroke-width="${r / 3}" stroke-dasharray="${r} ${r / 1.5}"/>` : "";
+  app.innerHTML = `<h2>Les cartes</h2>${choix}
+    <div class="duo"><div><div class="cartebox ${S.grand ? "grand" : ""}" id="cbox"><svg id="svgC" viewBox="${f.vb}">${f.svg}${trait}${dessinPins}</svg></div>
+      <div class="grille2" style="margin-top:8px"><button class="petit" id="bGrand">${S.grand ? "🔎 Carte entière" : "🔎 Agrandir"}</button><button class="petit ecran" id="bMCarte">📺 Montrer à l'écran</button></div></div>
+    <div><p class="note" style="margin-top:4px">Touchez la carte pour poser un repère numéroté, puis donnez-lui un nom. Les repères sont reliés dans l'ordre : c'est l'itinéraire.</p>
+      ${pins.map((p, i) => `<div class="pin"><b>${i + 1}</b><input data-l="${i}" maxlength="30" value="${esc(p.l)}" placeholder="nom du lieu"><button class="petit" data-up="${i}" ${i ? "" : "disabled"}>▲</button><button class="petit" data-x="${i}">✕</button></div>`).join("")}
+      ${pins.length ? `<button class="petit" id="bVide" style="margin-top:8px">Effacer les repères de cette carte</button>` : ""}</div></div>`;
+  liaisonCartes();
+  const envoiePins = () => { envoie({ t: "reperes", carte: c, pins }); S.etat.carto = Object.assign({}, S.etat.carto, { [c]: pins.map(p => Object.assign({}, p)) }); };
+  $("#svgC").onclick = e => {
+    const svg = $("#svgC"), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const q = pt.matrixTransform(svg.getScreenCTM().inverse());
+    if (pins.length >= 30) return; pins.push({ x: +q.x.toFixed(1), y: +q.y.toFixed(1), l: "" }); envoiePins(); affiche(true);
+    const inp = app.querySelector(`[data-l="${pins.length - 1}"]`); if (inp) inp.focus();
+  };
+  app.querySelectorAll("[data-l]").forEach(inp => { inp.onchange = () => { pins[+inp.dataset.l].l = inp.value.trim().slice(0, 30); envoiePins(); }; inp.onkeydown = e => { if (e.key === "Enter") inp.blur(); }; });
+  app.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; [pins[i - 1], pins[i]] = [pins[i], pins[i - 1]]; envoiePins(); affiche(true); });
+  app.querySelectorAll("[data-x]").forEach(b => b.onclick = () => { pins.splice(+b.dataset.x, 1); envoiePins(); affiche(true); });
+  if ($("#bVide")) $("#bVide").onclick = () => { if (confirm("Effacer tous les repères de cette carte ?")) { pins.length = 0; envoiePins(); affiche(true); } };
+  $("#bGrand").onclick = () => { S.grand = !S.grand; affiche(true); };
+  $("#bMCarte").onclick = e => montre("carte", { carte: c }, e.currentTarget);
+}
+function liaisonCartes() { app.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { S.carte = b.dataset.c; garde(); affiche(true); }); }
+
+/* ---------- technicien : les écrans de la tablette ---------- */
+function vueTablette() {
+  const o = S.etat.onglets || [];
+  app.innerHTML = `<h2>La tablette de la DNUM</h2><p class="note" style="margin-top:0">Une copie à consulter pendant que l'équipe remplit la tablette sur le grand écran.</p>
+    <div class="grille2">${o.map(x => `<button class="petit" data-k="${esc(x.k)}" style="${S.tab && S.tab.k === x.k ? "background:#efe2c4;color:#5a1a10" : ""}">${esc(x.l)}</button>`).join("")}</div>
+    <div id="tvue"></div>`;
+  app.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { $("#tvue").innerHTML = `<div class="carte"><p>Copie de l'écran…</p></div>`; envoie({ t: "tablette", k: b.dataset.k }); });
+  if (S.tab && o.some(x => x.k === S.tab.k)) {
+    const hote = document.createElement("div"); hote.className = "tabvue"; $("#tvue").appendChild(hote);
+    const W = 1592, H = 782, l = $("#tvue").clientWidth || 360, k = l / W; hote.style.height = Math.round(H * k) + "px";
+    const ombre = hote.attachShadow({ mode: "open" });
+    ombre.innerHTML = `<style>${S.css || ""}.ech{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform:scale(${k});transform-origin:0 0}</style><div class="ech"><div class="tab" style="inset:0;border:0;border-radius:0;box-shadow:none"><div class="corps" style="top:0">${S.tab.html}</div></div></div>`;
+    $("#tvue").insertAdjacentHTML("beforeend", `<button class="ecran" id="bMTablette">📺 Montrer « ${esc(S.tab.titre)} » à l'écran</button><p class="note">Copie figée : touchez à nouveau l'onglet pour la mettre à jour.</p>`);
+    $("#bMTablette").onclick = e => montre("tablette", { k: S.tab.k }, e.currentTarget);
+  }
 }
 
 /* ---------- maître du jeu ---------- */
 function vueMJ() {
   const e = S.etat, msg = $("#iMsg") ? $("#iMsg").value : "";
-  app.innerHTML = `<div class="carte"><div class="en"><b>Temps ajouté : ${e.penalite || 0} min</b></div>
-      <div class="grille2" style="margin-top:10px"><button data-tps="-5">− 5 min</button><button data-tps="5">+ 5 min</button></div></div>
-    <h2>Énigmes de l'acte ${["I", "II", "III", "IV"][(e.acte || 1) - 1]}</h2>
+  app.innerHTML = `<div class="carte"><b>Temps ajouté : ${e.penalite || 0} min</b><div class="grille2" style="margin-top:10px"><button data-tps="-5">− 5 min</button><button data-tps="5">+ 5 min</button></div></div>
+    <h2>Énigmes de l'acte ${ACTES[(e.acte || 1) - 1]}</h2>
     ${(e.enigmes || []).map(x => `<div class="carte"><div class="en"><b>${x.ok ? "✓ " : ""}${esc(x.titre)}</b>${x.ok ? "" : `<button class="petit" data-ind="${esc(x.id)}" ${x.n >= 3 ? "disabled" : ""}>${x.n >= 3 ? "Tout donné" : "Indice " + (x.n + 1) + " →"}</button>`}</div>
        ${(x.indices || []).map((t, i) => `<p class="indiceT" style="opacity:${i < x.n ? .55 : 1}">${i + 1}. ${esc(t)}${i < x.n ? " (déjà affiché)" : ""}</p>`).join("")}</div>`).join("")}
-    <h2>Message sur le grand écran</h2><div class="carte"><textarea id="iMsg" rows="2" maxlength="160" placeholder="Par exemple : Et si vous regardiez sous le tapis ?">${esc(msg)}</textarea><button id="bMsg">Afficher</button><button id="bBob">Ouvrir le panneau de Bobine</button></div>
-    <h2>Joueurs</h2><div class="carte">${(e.joueurs || []).map(j => `<p>📱 ${esc(j.nom)} — ${esc(({ archiviste: "archiviste", enqueteur: "enquêteur", mj: "maître du jeu" })[j.role] || "choisit son rôle…")}</p>`).join("")}</div>
+    <h2>Message sur le grand écran</h2><div class="carte"><textarea id="iMsg" rows="2" maxlength="160" placeholder="Par exemple : Et si vous regardiez sous le tapis ?">${esc(msg)}</textarea><button id="bMsg">Afficher</button><button id="bBob">Ouvrir le panneau de Bobine</button><button id="bFerme">Fermer ce qui est montré à l'écran</button></div>
+    <h2>Joueurs</h2><div class="carte">${(e.joueurs || []).map(j => `<p>📱 ${esc(j.nom)} — ${esc((NOMS[j.role] || "choisit son rôle…").toLowerCase())}</p>`).join("")}</div>
     <p class="note">Le 3ᵉ indice d'une énigme est la solution : il coûte 3 minutes, comme à l'écran.</p>`;
   app.querySelectorAll("[data-tps]").forEach(b => b.onclick = () => envoie({ t: "mj", a: "temps", d: Number(b.dataset.tps) }));
   app.querySelectorAll("[data-ind]").forEach(b => b.onclick = () => envoie({ t: "mj", a: "indice", id: b.dataset.ind }));
   $("#bMsg").onclick = () => { const t = $("#iMsg").value.trim(); if (t) { envoie({ t: "mj", a: "message", texte: t }); $("#iMsg").value = ""; } };
   $("#bBob").onclick = () => envoie({ t: "mj", a: "bobine" });
+  $("#bFerme").onclick = () => montre("fermer");
 }
 
-/* écran allumé pendant la partie, si le téléphone le permet */
-let verrou = null; async function eveil() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") verrou = await navigator.wakeLock.request("screen"); } catch (e) { } }
+/* écran allumé pendant la partie, si l'appareil le permet */
+async function eveil() { try { if ("wakeLock" in navigator && document.visibilityState === "visible") await navigator.wakeLock.request("screen"); } catch (e) { } }
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { eveil(); if (S.voulu && (!S.conn || !S.conn.open)) connecte(); } });
+let tailleAvant = large(); addEventListener("resize", () => { if (large() !== tailleAvant) { tailleAvant = large(); if (S.etat) affiche(true); } });
 eveil();
 
 if (typeof Peer === "undefined") ecranAccueil("La bibliothèque de connexion n'a pas pu se charger.");
